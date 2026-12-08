@@ -1,0 +1,83 @@
+/* Contact page-specific styles */
+
+/* contact */
+.contact{overflow:hidden}
+.strings{position:absolute;inset:0;width:100%;height:100%;opacity:.25;pointer-events:none}
+.vib{fill:none;stroke:var(--amber);stroke-width:1;vector-effect:non-scaling-stroke}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);position:relative}
+dl{margin:2rem 0}
+dt{color:var(--amber);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin-top:1rem}
+dd{font:400 1.5rem var(--serif);word-break:break-word}
+.book{padding:22px;border-inline-start:2px solid var(--amber);background:rgba(11,74,90,.3);margin:1.5rem 0}
+.book h3{font-size:2rem}
+.book p{color:var(--mut)}
+.social{display:flex;gap:22px;margin-top:1.5rem}
+.social a{border-bottom:1px solid var(--amber)}
+.social a:hover{color:var(--amber)}
+form{display:grid;gap:18px}
+label{display:grid;gap:6px;font-size:.85rem;color:var(--mut)}
+input,textarea{background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ivory);padding:10px 2px;font:400 1rem var(--sans);border-radius:0;width:100%}
+input:focus,textarea:focus{border-color:var(--amber);outline:0}
+input.bad,textarea.bad{border-color:#d9603b}
+.msg{padding:12px 16px;border-inline-start:2px solid}
+.ok{border-color:#7aa05a}
+.err{border-color:#d9603b}
+.page-contact .contact-grid{grid-template-columns:minmax(0,.9fr) minmax(350px,1fr);align-items:start;gap:clamp(40px,8vw,120px)}
+.page-contact .contact-grid>div:first-child{max-width:600px}
+.page-contact .contact-grid>div:first-child h2{max-width:8ch}
+.page-contact dl{display:grid;grid-template-columns:100px 1fr;column-gap:22px;align-items:baseline}
+.page-contact dt{grid-column:1;color:rgba(228,232,235,.55);margin-top:1.3rem}
+.page-contact dd{grid-column:2;font-size:clamp(1.25rem,2.4vw,1.8rem)}
+.page-contact .book{background:rgba(11,74,90,.2);border:1px solid rgba(228,232,235,.13);border-inline-start:2px solid var(--amber);padding:24px}
+.page-contact #form{position:relative;padding:clamp(24px,4vw,48px);background:rgba(228,232,235,.035);border:1px solid rgba(228,232,235,.12);backdrop-filter:blur(14px);box-shadow:0 30px 80px rgba(0,0,0,.2)}
+.page-contact #form label{font-size:.77rem;letter-spacing:.08em;text-transform:uppercase}
+html[lang=ar] .page-contact #form label{letter-spacing:0}
+.page-contact #form input,.page-contact #form textarea{border-bottom-color:rgba(228,232,235,.22);padding:12px 2px}
+.page-contact #form input:focus,.page-contact #form textarea:focus{border-bottom-color:var(--amber)}
+.page-contact #form .btn{justify-self:start;margin-top:8px}
+.page-contact .social{flex-wrap:wrap}
+/* Oud-string motif */
+.strings{opacity:.16;mask-image:linear-gradient(90deg,transparent,black 22%,black 78%,transparent)}
+.vib{stroke:rgba(217,147,59,.8);stroke-width:.7}
+/* Frosted booking and contact panels */
+.book,.page-contact #form{
+  background-color:var(--glass);
+  border-color:var(--glass-edge);
+  backdrop-filter:blur(18px) saturate(125%);
+  -webkit-backdrop-filter:blur(18px) saturate(125%);
+  box-shadow:0 24px 70px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.055);
+}
+.book{position:relative;overflow:hidden}
+.book::after,.page-contact #form::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.055),transparent 32%,transparent 70%,rgba(217,147,59,.035));
+}
+.page-contact #form{border-radius:3px}
+.page-contact #form label{color:rgba(228,232,235,.72)}
+.page-contact #form input,.page-contact #form textarea{background:rgba(0,0,0,.08)}
+input,textarea{ -webkit-tap-highlight-color:transparent}
+
+@media(max-width:860px){
+.contact-grid{grid-template-columns:1fr}
+
+}
+html[lang=ar] dt{letter-spacing:0;font-size:.95rem}
+@media(max-width:860px){
+.page-contact .contact-grid{grid-template-columns:1fr}
+
+}
+@media(max-width:700px){
+.page-contact dl{grid-template-columns:82px 1fr;column-gap:12px}
+.page-contact #form{padding:22px 18px}
+
+}
+@media(max-width:900px){
+.page-contact .contact-grid{grid-template-columns:1fr}
+
+}
+@media(max-width:600px){
+.page-contact .contact-grid{gap:36px}
+.page-contact dl{grid-template-columns:78px minmax(0,1fr);column-gap:12px}
+.page-contact dd{font-size:1.15rem;overflow-wrap:anywhere}
+
+}

@@ -1,0 +1,43 @@
+/* Performances page-specific styles */
+
+/* performances */
+.perf{list-style:none;padding:0}
+.perf li{display:grid;grid-template-columns:110px 1fr auto;gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.perf .big{font-size:clamp(1.8rem,4vw,3.4rem);font-family:var(--serif)}
+.perf .big~*{color:var(--mut)}
+.perf .yr{color:var(--amber);font-family:var(--serif);font-size:1.5rem}
+.perf li.feat .big{color:var(--amber)}
+.page-performances .perf{max-width:1120px}
+.page-performances .perf li{grid-template-columns:100px minmax(230px,1fr) minmax(200px,.8fr);padding-block:25px;border-color:rgba(228,232,235,.12)}
+.page-performances .perf .big{font-size:clamp(1.8rem,4.2vw,3.7rem)}
+.page-performances .image-carousel{margin-top:clamp(4rem,8vw,7rem)}
+.page-performances .featured-perf{position:relative}
+.page-performances .perf li{transition:background .3s,padding .3s}
+.page-performances .perf li:hover{background:rgba(11,74,90,.1)}
+
+.page-performances .performance-gallery-title{margin-top:clamp(2rem,4vw,3.5rem)}
+.page-performances .image-carousel{margin-block:clamp(1.5rem,3vw,2.75rem)}
+.page-performances .perf{max-width:1000px;margin-inline:auto;border-top:1px solid rgba(228,232,235,.12)}
+.page-performances .perf li{grid-template-columns:80px minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(12px,2vw,26px);align-items:center;padding:17px clamp(8px,1.5vw,20px);border-color:rgba(228,232,235,.1)}
+.page-performances .perf .big{font-size:clamp(1.1rem,2.1vw,1.6rem);line-height:1.35}
+.page-performances .perf .yr{font-size:.92rem;font-weight:500;letter-spacing:.04em}
+.page-performances .perf li>span:last-child{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--mut)}
+.page-performances .perf li.feat .big{color:#E4C99E}
+.page-performances .perf li.feat{border-inline-start:2px solid rgba(217,147,59,.55)}
+
+@media(max-width:700px){
+.perf li{grid-template-columns:1fr;gap:2px}
+
+}
+@media(max-width:700px){
+.page-performances .perf li{grid-template-columns:74px 1fr;gap:8px 14px}
+.page-performances .perf li>span:last-child{grid-column:2}
+
+}
+
+@media(max-width:700px){
+  .page-performances .perf li{grid-template-columns:58px minmax(0,1fr);align-items:start;gap:4px 12px;padding:15px 8px}
+  .page-performances .perf .yr{font-size:.8rem}
+  .page-performances .perf .big{font-size:clamp(1.05rem,4.2vw,1.3rem)}
+  .page-performances .perf li>span:last-child{grid-column:2;font-size:.81rem}
+}
