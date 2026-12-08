@@ -78,6 +78,8 @@ html[dir=rtl] .collabs li:hover{background:linear-gradient(270deg,rgba(11,74,90,
 .page-music .studio-still{max-width:680px;margin:3rem 0 2rem auto}
 html[dir=rtl] .page-music .studio-still{margin-inline:0 auto}
 .page-music .studio-still img{width:100%;max-height:450px;object-fit:cover;cursor:zoom-in;filter:saturate(.78)}
+.page-music #music-panel-collaborations .center .btn.amber{background:var(--char);border-color:var(--amber);color:var(--ivory)}
+.page-music #music-panel-collaborations .center .btn.amber:hover{background:#1b2529;border-color:var(--ivory);color:var(--ivory)}
 .player,.music-player{
   background-color:var(--glass);
   border-color:var(--glass-edge);
@@ -126,4 +128,44 @@ html[dir=rtl] .rel.playing .vinyl{animation-name:spinr!important}
 .page-music .rel .sleeve{width:100%;max-width:560px;aspect-ratio:1.6;overflow:visible;margin-inline:auto}
 .page-music .rel .vinyl{display:block}
 
+}
+
+
+/* Collaboration studio carousel — editorial feature treatment. */
+.page-music .collab-carousel{
+  position:relative;
+  margin:clamp(28px,5vw,64px) 0 clamp(30px,5vw,58px);
+  padding:clamp(16px,2.5vw,30px);
+  border:1px solid rgba(217,147,59,.2);
+  border-radius:18px;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(11,74,90,.25),transparent 58%),
+    linear-gradient(135deg,rgba(228,232,235,.055),rgba(228,232,235,.018));
+  box-shadow:0 24px 70px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.055);
+  overflow:hidden;
+}
+.page-music .collab-carousel::before{
+  content:"STUDIO SESSIONS";
+  display:block;
+  margin-bottom:clamp(14px,2vw,24px);
+  color:var(--amber);
+  font:500 .68rem var(--sans);
+  letter-spacing:.22em;
+}
+html[lang=ar] .page-music .collab-carousel::before{
+  content:"جلسات الاستوديو";
+  letter-spacing:0;
+  font-size:.9rem;
+}
+.page-music .collab-carousel .video-screen{border-radius:12px}
+.page-music .collab-carousel .video-caption{padding-inline:clamp(4px,1vw,14px)}
+.page-music .collab-carousel .video-choice{min-height:76px}
+.page-music .collab-carousel .carousel-progress{margin-top:14px}
+@media(max-width:700px){
+  .page-music .collab-carousel{padding:13px;border-radius:14px}
+  .page-music .collab-carousel .video-collection{align-items:center}
+  .page-music .collab-carousel .video-step{height:42px}
+  .page-music .collab-carousel .carousel-autoplay{flex:none}
+  .page-music .music-tabs{margin-bottom:36px}
+  .page-music .music-tabs~.music-panel{padding-top:clamp(40px,10vw,52px)}
 }

@@ -123,6 +123,7 @@ html[lang=ar] .home-hero .hero-description p{letter-spacing:0;font-size:1rem}
 .carousel-autoplay{border:0;background:transparent;color:rgba(228,232,235,.55);padding:8px;cursor:pointer}
 .carousel-progress{height:1px;background:rgba(228,232,235,.13);max-width:240px;margin:15px auto 0;overflow:hidden}
 .carousel-progress span{height:100%;display:block;background:linear-gradient(90deg,var(--teal),var(--amber));box-shadow:0 0 10px rgba(217,147,59,.5);transition:width .45s var(--ease)}
+html[dir=rtl] .video-step .ui-icon,html[dir=rtl] .gallery-step .ui-icon,html[dir=rtl] .lightbox-step .ui-icon{transform:scaleX(-1)}
 /* Performance list and gallery */
 .page-performances .perf{max-width:1120px;margin-top:clamp(35px,5vw,65px);border-top:1px solid rgba(217,147,59,.3)}
 .page-performances .perf li{padding-block:clamp(20px,2.5vw,30px);border-color:rgba(228,232,235,.11);transition:background .3s,padding .3s}

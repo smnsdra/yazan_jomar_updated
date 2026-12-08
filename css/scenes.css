@@ -547,3 +547,85 @@ html[dir=rtl] .sh-subject{-webkit-mask-image:linear-gradient(0deg,transparent 0,
   .page-about .about-scene-location{bottom:1.25rem;font-size:.5rem}
   html[lang=ar] .page-about .about-scene-copy h2{line-height:1.2;letter-spacing:0}
 }
+
+
+/* Final mobile composition refinements — preserve the desktop scene. */
+@media(max-width:600px){
+  .page-about .about-scene{
+    min-height:0;
+    padding:2.7rem var(--pad) 4.4rem;
+    overflow:hidden;
+  }
+  .page-about .about-scene-backdrop{inset:0;overflow:hidden}
+  .page-about .about-scene-subject{
+    top:5.25rem;
+    bottom:auto;
+    inset-inline-end:var(--pad);
+    height:clamp(300px,49svh,440px);
+    max-width:78%;
+    width:auto;
+    opacity:.88;
+    object-fit:contain;
+    object-position:top right;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 76%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 0%,#000 76%,transparent 100%);
+  }
+  .page-about .about-scene-word{
+    top:4.7rem;
+    bottom:auto;
+    inset-inline-end:-.02em;
+    font-size:clamp(6.5rem,32vw,11rem);
+    opacity:.9;
+  }
+  .page-about .about-scene-content{
+    position:relative;
+    z-index:4;
+    margin:0;
+    padding-top:clamp(9.5rem,28svh,13rem);
+  }
+  .page-about .about-scene-copy{max-width:100%}
+  .page-about .about-scene-kicker{position:relative;z-index:5;margin-bottom:1rem}
+  .page-about .about-scene-copy h2{
+    position:relative;
+    z-index:5;
+    max-width:78%;
+    margin-bottom:1rem;
+    font-size:clamp(2.65rem,11.5vw,4.2rem);
+    text-shadow:0 3px 24px rgba(15,18,21,.48);
+  }
+  .page-about .about-scene-copy .bio{position:relative;z-index:4}
+  .page-about .about-scene-copy .bio p{
+    max-width:92%;
+    margin-bottom:.85rem;
+    font-size:.88rem;
+    line-height:1.72;
+    text-shadow:0 2px 16px rgba(15,18,21,.7);
+  }
+  .page-about .about-scene-copy .bio p:first-child{max-width:82%;font-size:1.08rem}
+  .page-about .about-scene-location{z-index:5;bottom:1rem}
+  html[dir=rtl] .page-about .about-scene-subject{object-position:top left}
+  html[dir=rtl] .page-about .about-scene-copy h2{max-width:82%}
+}
+
+/* Consistent small-screen rhythm and prevent accidental horizontal overflow. */
+@media(max-width:700px){
+  html,body{max-width:100%;overflow-x:hidden}
+  main,.sec,.music-panel,.music-tabs{min-width:0}
+  .page-music .music-tabs{width:100%;max-width:100%;margin-top:1.4rem}
+  .page-music .music-panel{padding-top:2rem}
+  .page-music .music-panel .lead{margin-bottom:1.35rem}
+  .page-music .collab-carousel{margin:1.4rem 0 2rem}
+  .page-music .collab-carousel .video-feature{gap:12px}
+  .page-music .collab-carousel .video-screen{border-radius:14px;overflow:hidden}
+  .page-music .collab-carousel .video-caption h4{font-size:clamp(1.9rem,8vw,2.7rem)}
+  .page-music .collab-carousel .video-collection{gap:7px;margin-top:14px}
+  .page-music .collab-carousel .video-choice{flex-basis:min(70vw,250px)}
+  .page-music .collabs{margin:1.4rem 0 2rem}
+  .page-music .collabs li{grid-template-columns:minmax(0,1fr);gap:10px;padding:18px 0}
+  .page-music .collabs li .btn{justify-self:start}
+  .page-music .studio-still{margin:2rem 0 1rem}
+  .page-music .studio-still img{border-radius:12px}
+  .page-music .music-tab{padding:9px 13px;font-size:.78rem}
+  .page-music .rel{min-width:0}
+  .page-music .rel .player{min-width:0}
+}

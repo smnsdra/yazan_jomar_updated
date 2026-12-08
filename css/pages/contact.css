@@ -55,6 +55,8 @@ html[lang=ar] .page-contact #form label{letter-spacing:0}
 .page-contact #form{border-radius:3px}
 .page-contact #form label{color:rgba(228,232,235,.72)}
 .page-contact #form input,.page-contact #form textarea{background:rgba(0,0,0,.08)}
+.page-contact #form .btn.amber{background:var(--char);border-color:var(--amber);color:var(--ivory)}
+.page-contact #form .btn.amber:hover{background:#1b2529;border-color:var(--ivory);color:var(--ivory)}
 input,textarea{ -webkit-tap-highlight-color:transparent}
 
 @media(max-width:860px){

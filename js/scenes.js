@@ -129,6 +129,28 @@ const bindStageMorph=()=>{
   ScrollTrigger.create({trigger:doc.body,start:0,end:'bottom bottom',scrub:.6,onUpdate:s=>stageMorph.set(s.progress*4)});
 };
 
+/* ---------- warm up internal pages before navigation ---------- */
+const prefetchedPages=new Set();
+const prefetchPage=url=>{
+  try{
+    const target=new URL(url,location.href);
+    if(target.origin!==location.origin||target.pathname===location.pathname||prefetchedPages.has(target.href))return;
+    if(!/\.html?$|\/$/.test(target.pathname))return;
+    prefetchedPages.add(target.href);
+    const link=doc.createElement('link');
+    link.rel='prefetch';
+    link.href=target.href;
+    link.as='document';
+    doc.head.appendChild(link);
+  }catch(error){}
+};
+doc.querySelectorAll('.nav a[data-page]').forEach(link=>{
+  const warm=()=>prefetchPage(link.href);
+  link.addEventListener('pointerenter',warm,{passive:true});
+  link.addEventListener('focus',warm,{passive:true});
+  link.addEventListener('touchstart',warm,{passive:true});
+});
+
 /* ---------- 6. page transitions ---------- */
 let leaving=false;
 const leave=(url)=>{
@@ -138,9 +160,9 @@ const leave=(url)=>{
   wipe.classList.add('is-on');
   gsap.timeline({onComplete:()=>{location.href=url}})
     .set($$('i',wipe),{transformOrigin:isRTL()?'100% 50%':'0 50%'})
-    .to($$('i',wipe),{scaleX:1,duration:.62,ease:'power3.inOut',stagger:.06})
-    .to(wipeMark,{opacity:1,duration:.3,ease:'power2.out'},'-=.25');
-  setTimeout(()=>{location.href=url},2200);
+    .to($$('i',wipe),{scaleX:1,duration:.38,ease:'power3.inOut',stagger:.045})
+    .to(wipeMark,{opacity:1,duration:.22,ease:'power2.out'},'-=.16');
+  setTimeout(()=>{if(location.href!==url)location.href=url},1300);
 };
 doc.addEventListener('click',e=>{
   const a=e.target.closest('a[href]');
@@ -163,9 +185,9 @@ const arrive=()=>new Promise(resolve=>{
   gsap.set(wipeMark,{opacity:1});
   root.classList.remove('is-arriving');
   gsap.timeline({onComplete:()=>{wipe.classList.remove('is-on');resolve()}})
-    .to(wipeMark,{opacity:0,duration:.28,ease:'power2.in'})
-    .to($$('i',wipe),{scaleX:0,duration:.7,ease:'power3.inOut',stagger:.06},'-=.05');
-  setTimeout(resolve,1600);
+    .to(wipeMark,{opacity:0,duration:.18,ease:'power2.in'})
+    .to($$('i',wipe),{scaleX:0,duration:.42,ease:'power3.inOut',stagger:.045},'-=.05');
+  setTimeout(resolve,1000);
 });
 
 /* ---------- 7. typewriter loader (first visit in a session) ---------- */

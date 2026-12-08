@@ -148,6 +148,7 @@ const attachWaveformPlayer=(media,host,release)=>{
  });
  if(isVideo)media.preload=media.preload||'metadata';
  updateControls();
+ return play;
 };
 
 const renderVideoCarousel=(container,items,label)=>{
@@ -158,11 +159,14 @@ const renderVideoCarousel=(container,items,label)=>{
  container.setAttribute('aria-label',label);
  container.innerHTML=`<div class="video-feature"><div class="video-screen"><video class="video-player" preload="metadata" playsinline></video></div><div class="video-caption"><p class="eyebrow">${T('Featured recording','تسجيل مختار')}</p><p class="video-count" aria-live="polite"></p><h4 class="video-title"></h4><p class="video-description"></p></div></div><div class="video-collection"><button class="video-step video-previous" type="button" aria-label="Previous video">${iconSVG('arrow-left')}</button><div class="video-items" role="group" aria-label="Choose a video"></div><button class="video-step video-next" type="button" aria-label="Next video">${iconSVG('arrow-right')}</button>${autoplayControl}</div><div class="carousel-progress" aria-hidden="true"><span></span></div>`;
  const player=$('.video-player',container),title=$('.video-title',container),description=$('.video-description',container),count=$('.video-count',container),itemsNode=$('.video-items',container);
- attachWaveformPlayer(player,$('.video-screen',container));
+ const playVideo=attachWaveformPlayer(player,$('.video-screen',container));
  let active=-1,dragStartX=null,dragStartScroll=0,dragged=false;
- const setActive=index=>{
+ const setActive=(index,startPlayback=false)=>{
   const next=Math.max(0,Math.min(index,items.length-1));
-  if(next===active)return;
+  if(next===active){
+   if(startPlayback)playVideo();
+   return;
+  }
   active=next;
   const item=items[active];
   player.pause();
@@ -172,15 +176,17 @@ const renderVideoCarousel=(container,items,label)=>{
   description.innerHTML=item[2]||item[3]?T(item[2]||'',item[3]||item[2]||''):'';
   count.textContent=`${String(active+1).padStart(2,'0')} / ${String(items.length).padStart(2,'0')}`;
   $$('.video-choice',itemsNode).forEach((button,index)=>button.setAttribute('aria-pressed',String(index===active)));
+  $$('.video-choice',itemsNode)[active]?.scrollIntoView({behavior:reducedMotion.matches?'auto':'smooth',block:'nearest',inline:'nearest'});
   $('.video-previous',container).disabled=active===0;
   $('.video-next',container).disabled=active===items.length-1;
   $('.carousel-progress span',container).style.width=`${((active+1)/items.length)*100}%`;
+  if(startPlayback)playVideo();
  };
  itemsNode.innerHTML=items.map((item,index)=>`<button class="video-choice" type="button" aria-pressed="false"><span class="video-choice-number">${String(index+1).padStart(2,'0')}</span><span>${T(item[0],item[1]||item[0])}</span></button>`).join('');
  itemsNode.addEventListener('click',event=>{
   if(dragged){event.preventDefault();dragged=false;return}
   const button=event.target.closest('.video-choice');
-  if(button)setActive($$('.video-choice',itemsNode).indexOf(button));
+  if(button)setActive($$('.video-choice',itemsNode).indexOf(button),true);
  });
  itemsNode.addEventListener('pointerdown',event=>{
   if(event.pointerType!=='mouse'||event.button!==0)return;
@@ -197,8 +203,8 @@ const renderVideoCarousel=(container,items,label)=>{
  const endDrag=()=>{dragStartX=null;if(dragged)setTimeout(()=>{dragged=false},0)};
  itemsNode.addEventListener('pointerup',endDrag);
  itemsNode.addEventListener('pointercancel',endDrag);
- $('.video-previous',container).addEventListener('click',()=>setActive(active-1));
- $('.video-next',container).addEventListener('click',()=>setActive(active+1));
+ $('.video-previous',container).addEventListener('click',()=>setActive(active-1,true));
+ $('.video-next',container).addEventListener('click',()=>setActive(active+1,true));
  setActive(0);
  configureAutoplay(container,()=>setActive((active+1)%items.length));
 };

@@ -8,7 +8,7 @@ const ICON_PATHS={
  instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/>',
  facebook:'<path fill="currentColor" stroke="none" d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.8-.1-1.6-.2-2.4-.2-2.5 0-4.2 1.5-4.2 4.3V10H7.4v3h2.8v8h3.3Z"/>',
  oud:'<path d="M24 3c-1 6-1.6 9.5-1.8 12.5-.1 1.4-.7 2-2 2.5C14 20.2 10 26 10 33c0 7.3 5.8 12 14 12s14-4.7 14-12c0-7-4-12.8-10.2-15-1.3-.5-1.9-1.1-2-2.5C25.6 12.5 25 9 24 3Z"/><path d="M24 4v37"/><circle cx="19" cy="31" r="2.5"/><circle cx="29" cy="31" r="2.5"/>',
- piano:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 11h18M7 11v8m4-8v8m4-8v8m4-8v8"/><path d="M7 5v6m4-6v4m4-4v6m4-6v4" stroke-width="2.5"/>',
+ piano:'<rect x="3" y="6" width="18" height="12" rx="1.5" fill="currentColor" stroke="none"/><path d="M6.6 6v12m3.6-12v12m3.6-12v12m3.6-12v12" stroke="#0F1215" stroke-width="1"/><path d="M5.2 6h2v5h-2zm4.8 0h2v5h-2zm7.2 0h2v5h-2z" fill="#0F1215" stroke="none"/>',
  buzuq:'<path d="M22 3h4l-1 18.5c4.6 1.8 7.5 5.5 7.5 10.2 0 5.3-3.8 9.3-9.5 9.3s-9.5-4-9.5-9.3c0-4.7 2.9-8.4 7.5-10.2L22 3Z"/><path d="M24 4v35"/><circle cx="24" cy="31" r="2"/>',
  theory:'<path d="M3 5h18M3 10h18M3 15h18M3 20h18"/><path d="M8 5v7l-2 1m11-3v7l-2 1"/><circle cx="6" cy="14" r="1.5" fill="currentColor" stroke="none"/><circle cx="15" cy="18" r="1.5" fill="currentColor" stroke="none"/>',
  music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor" stroke="none"/><circle cx="18" cy="16" r="3" fill="currentColor" stroke="none"/>',
