@@ -173,7 +173,7 @@ footer .small{font-size:.68rem;letter-spacing:.12em;color:rgba(228,232,235,.46);
 a,button{ -webkit-tap-highlight-color:transparent }
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--champagne);outline-offset:4px}
 /* Responsive art direction */
-@media(max-width:1120px){
+@media(max-width:1260px){
  .nav nav{gap:22px}
  .nav nav a{font-size:1rem}
 }
@@ -257,7 +257,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 .nav nav a.active:not(.cta){padding-inline:12px;border:1px solid rgba(217,147,59,.38);border-radius:999px;background:rgba(217,147,59,.16);color:var(--champagne);opacity:1}
 .nav nav a.active:not(.cta)::after{display:none}
-@media(max-width:1120px){
+@media(max-width:1260px){
  .nav nav a[data-page]::before{content:"";width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:transparent}
  .nav nav a.active[data-page]{border:1px solid rgba(217,147,59,.38);border-radius:999px;background:rgba(217,147,59,.16);color:var(--champagne)}
  .nav nav a.active[data-page]::before{background:var(--amber);color:transparent}
@@ -267,7 +267,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
  html[dir=rtl] .home-hero .hero-content{padding-top:2rem}
  html[lang=ar] .home-hero .hero-content h1{font-size:clamp(5rem,9vw,8rem)}
 }
-@media(max-width:1120px){
+@media(max-width:1260px){
  .nav nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px;row-gap:4px}
  .nav nav::before,.nav nav a[data-page]{grid-column:1/-1}
  .nav nav .lang{grid-column:1;align-self:stretch;width:100%;margin:8px 0 0}

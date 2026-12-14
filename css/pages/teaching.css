@@ -57,3 +57,24 @@ html[dir=rtl] .page-teaching .oudeen{margin-inline:0 auto}
 .page-teaching .instr article{grid-template-columns:1fr;gap:4px}
 
 }
+
+/* teaching video gallery */
+.teach-videos{margin-top:clamp(22px,4vw,44px)}
+.tv-stage{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.tv-frame{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#050708;border:1px solid rgba(217,147,59,.3);box-shadow:0 26px 70px rgba(0,0,0,.4)}
+.tv-frame video,.tv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
+.tv-poster{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#0b0e10;cursor:pointer}
+.tv-poster img{width:100%;height:100%;object-fit:cover;opacity:.7}
+.tv-poster b{position:absolute;inset:50% auto auto 50%;width:68px;height:68px;margin:-34px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 10px rgba(217,147,59,.2)}
+.tv-poster b::after{content:"";position:absolute;inset:22px 20px 22px 27px;background:var(--char);clip-path:polygon(0 0,100% 50%,0 100%)}
+.tv-info h4{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3.4vw,3rem);line-height:1.05;margin:.3rem 0 .8rem}
+.tv-desc{color:var(--mut);line-height:1.8}
+.tv-list{display:flex;gap:12px;overflow-x:auto;margin-top:22px;padding-bottom:8px;scroll-snap-type:x proximity}
+.tv-item{flex:0 0 min(240px,64vw);scroll-snap-align:start;display:grid;gap:8px;text-align:start;padding:0 0 12px;border:0;border-bottom:2px solid rgba(228,232,235,.14);background:none;color:var(--ivory);cursor:pointer;font:inherit}
+.tv-item img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;filter:saturate(.8)}
+.tv-item i{font:normal 1.6rem var(--serif);color:var(--amber)}
+.tv-item[aria-pressed=true]{border-bottom-color:var(--amber)}
+.tv-empty{display:grid;justify-items:center;gap:14px;padding:clamp(36px,7vw,80px) 20px;border:1px dashed rgba(217,147,59,.4);border-radius:12px;background:radial-gradient(ellipse at 50% 0,rgba(11,74,90,.22),transparent 70%);text-align:center}
+.tv-empty svg{width:64px;height:64px;fill:none;stroke:var(--amber);stroke-width:1.5}
+.tv-empty p{color:var(--mut);margin:0}
+@media(max-width:820px){.tv-stage{grid-template-columns:1fr}}

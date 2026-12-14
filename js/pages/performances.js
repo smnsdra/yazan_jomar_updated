@@ -1,20 +1,33 @@
 (()=>{
 'use strict';
 const {$,$$,T,makeImageCarousel}=window.YazanSite;
-const PERF=[
-["2025","Riyadh Season 2025","موسم الرياض 2025","With Bissan Ismail · Role: Band Leader","مع بيسان إسماعيل · الدور: قائد الفرقة الموسيقية",1],
-["2024","Dubai 2024","دبي 2024","With Soul Artist · Role: Oud Player","مع Soul Artist · الدور: عازف عود",1],
-["2024","Sharjah University 2024","جامعة الشارقة 2024","Role: Oud Player","الدور: عازف عود",1],
-["","Ehden Concert","حفل إهدن","With Shadi Jamil","مع شادي جميل",1],
-["","AUB Oriental Concert","الحفل الشرقي في الجامعة الأميركية في بيروت","","",1],
-["","Universal Cultural Day Concert","حفل اليوم الثقافي العالمي","","",0],
-["","Hersh Beirut Concert","حفل حرش بيروت","","",0],
-["","Baalbeck General Concert","الحفل العام في بعلبك","","",0],
-["","Syrian Official Orchestra & Easter Orchestra","الأوركسترا السورية الرسمية وأوركسترا إيستر","","",0],
-["","Nabad Band Performances","عروض فرقة نبض","","",0],
-["2016","Coca-Cola Eastern Advertisement — 2016","إعلان كوكاكولا الشرقي — 2016","Role: Solo Musician","الدور: عازف منفرد",0]];
+const PERF=(window.YazanData&&window.YazanData.PERF)||[];
 const performances=$('#perf');
-if(performances)performances.innerHTML=PERF.map(item=>`<li class="${item[5]?'feat':''}"><span class="yr">${item[0]}</span><span class="big">${T(item[1],item[2])}</span><span>${item[3]?T(item[3],item[4]):''}</span></li>`).join('');
+const icoPlay='';
+const eventRow=e=>{
+ const place=e.city?T(e.city[0]+', '+e.country[0],e.city[1]+'، '+e.country[1]):'';
+ const role=e.roleEn?T(e.roleEn,e.roleAr):'';
+ const hasMedia=(e.photos&&e.photos.length)||(e.videos&&e.videos.length);
+ const desc=e.dEn?`<p class="ev-desc">${T(e.dEn,e.dAr||e.dEn)}</p>`:'';
+ const more=hasMedia?`<details class="ev-more" data-ev="${e.id}"><summary><span class="en">Photos${e.videos&&e.videos.length?' &amp; video':''}</span><span class="ar">${e.videos&&e.videos.length?'الصور والفيديو':'الصور'}</span></summary><div class="ev-body">${desc}<div class="strip ev-strip"></div><div class="ev-videos"></div></div></details>`:'';
+ return `<li id="ev-${e.id}" class="${e.feat?'feat':''}${hasMedia?' has-media':''}"><span class="yr">${e.year||''}</span><span class="big">${T(e.en,e.ar)}${place?`<small class="ev-loc">${place}</small>`:''}</span><span>${role}</span>${more}</li>`;
+};
+if(performances){
+ performances.innerHTML=PERF.map(eventRow).join('');
+ PERF.filter(e=>(e.photos&&e.photos.length)||(e.videos&&e.videos.length)).forEach(e=>{
+  const box=$('[data-ev="'+e.id+'"]',performances);if(!box)return;
+  box.addEventListener('toggle',()=>{
+   if(!box.open||box.dataset.ready)return;box.dataset.ready='1';
+   if(e.photos.length)makeImageCarousel($('.ev-strip',box),e.photos.map(src=>({src,alt:''})),e.en+' photo gallery');else $('.ev-strip',box).remove();
+   const v=$('.ev-videos',box);
+   v.innerHTML=(e.videos||[]).map(x=>`<figure class="ev-video"><video controls preload="metadata" playsinline src="${x.src}"></video><figcaption>${T(x.en,x.ar)}</figcaption></figure>`).join('');
+   v.addEventListener('play',ev=>{$$('video,audio').forEach(m=>{if(m!==ev.target)m.pause()})},true);
+  });
+ });
+ // deep link from the home page (live-performances.html#ev-aub opens the entry)
+ const open=()=>{const t=location.hash&&$(location.hash+' .ev-more',performances);if(t){t.open=true;t.closest('li').scrollIntoView({block:'center'})}};
+ addEventListener('hashchange',open);setTimeout(open,400);
+}
 $$('.page-performances .strip').forEach(container=>{
  const images=$$('img',container).map(image=>({src:image.getAttribute('src'),alt:image.alt}));
  makeImageCarousel(container,images,'Performance photo gallery');

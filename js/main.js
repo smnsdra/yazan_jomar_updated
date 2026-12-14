@@ -201,7 +201,7 @@ addEventListener('keydown',event=>{
 document.addEventListener('pointerdown',event=>{
  if(menu&&burger&&nav&&menu.classList.contains('open')&&!nav.contains(event.target))setMenuOpen(false);
 });
-addEventListener('resize',()=>{if(innerWidth>1120&&menu&&menu.classList.contains('open'))setMenuOpen(false)});
+addEventListener('resize',()=>{if(innerWidth>1260&&menu&&menu.classList.contains('open'))setMenuOpen(false)});
 const currentPage=location.pathname.split('/').pop()||'index.html';
 $$('#menu a[data-page]').forEach(a=>{
   const page=a.getAttribute('href').split('#')[0].split('/').pop();

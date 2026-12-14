@@ -27,3 +27,15 @@ Name spelling checked everywhere: **Yazan Jomar — يزن جومر** (consisten
 
 ## C. Not changed
 Biography wording, education/experience entries, Arabic/English translations, media captions, and all dates were preserved as supplied except where listed in section A.
+
+## Restructure notes (9-page navigation)
+- Pages: index, about, studio-recordings, compositions, listen, live-performances, education, tv-shows, contact.
+  `music.html`, `performances.html`, `teaching.html`, `media.html` are now small redirect stubs to `listen`, `live-performances`, `education`, `tv-shows`.
+- Shared data: `js/data.js` (PERF events used by Home "Music Around the World" and Live Performances; TEACH_VIDEOS for Education).
+  - To add photos/videos/description to an event: fill `photos`, `videos`, `dEn`/`dAr` of that event. The "Photos & video" toggle appears automatically.
+  - To add a teaching video: push `{src|yt, en, ar, cat, dEn, dAr, poster}` into `TEACH_VIDEOS`.
+- Needs your confirmation:
+  1. `media/video/aub-taqasim.mp4` is attached to "AUB Oriental Concert" (file/folder name says AUB), but the Listen page caption still says "Lebanese University". Confirm which is right.
+  2. Dubai 2024 / Riyadh 2025 / Sharjah 2024 / Ehden / Baalbeck have no event-specific photos yet. "Music Around the World" shows generic stage-archive photos for them (labelled "Photograph from the stage archive"). Send event photos to replace them.
+  3. No teaching videos exist in the project yet; Education shows an empty-state until `TEACH_VIDEOS` is filled.
+  4. Features use: Hijaz Taqasim (video) and Hallucinations (original composition, audio).

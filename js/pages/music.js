@@ -215,7 +215,7 @@ renderVideoCarousel($('#studio'),STUDIO.map(item=>['Studio session','جلسة ا
 const collaborations=$('#collabs');
 if(collaborations)collaborations.innerHTML=COLLABS.map(item=>`<li><div><h4>${T(item[0]+' — '+item[2],item[1]+' — '+item[3])}</h4><small>${T('Role: Oud Player','الدور: عازف عود')}</small></div><a class="btn" target="_blank" rel="noopener" href="${item[4]}">${T('Listen Now','استمع الآن')}</a></li>`).join('');
 
-const tabs=$$('.music-tab',$('.music-tabs'));
+const tabs=$$('.music-tab',$('.music-tabs')||document);
 if(tabs.length){
  const activateTab=(index,moveFocus=false)=>{
   const activeTab=tabs[index];
